@@ -1032,4 +1032,34 @@ console.log(text);`,
     websiteUrl: 'https://upstash.com',
     npmUrl: 'https://www.npmjs.com/package/@upstash/agentkit-ai-sdk',
   },
+  {
+    slug: 'slf-guardian',
+    name: 'SLF Guardian',
+    description:
+      'Pre-action security checks for agents: vet npm/PyPI packages for typosquats and advisories, check domains before opening links, flag risky shell/SQL commands, detect prompt injection in untrusted text, audit generated code, and run a passive website scan.',
+    packageName: '@slfguardian/ai-sdk',
+    tags: ['security', 'prompt-injection', 'supply-chain', 'code-audit'],
+    apiKeyEnvName: 'SLF_GUARDIAN_API_KEY',
+    installCommand: {
+      pnpm: 'pnpm add @slfguardian/ai-sdk',
+      npm: 'npm install @slfguardian/ai-sdk',
+      yarn: 'yarn add @slfguardian/ai-sdk',
+      bun: 'bun add @slfguardian/ai-sdk',
+    },
+    codeExample: `import { generateText, isStepCount } from 'ai';
+import { slfGuardianTools } from '@slfguardian/ai-sdk';
+
+const { text } = await generateText({
+  model: 'openai/gpt-5-mini',
+  prompt: 'Before I install it, check the npm package zod and tell me if it is safe.',
+  tools: slfGuardianTools(),
+  stopWhen: isStepCount(3),
+});
+
+console.log(text);`,
+    docsUrl: 'https://slfguardian.com/integrations/ai-sdk',
+    apiKeyUrl: 'https://slfguardian.com/api',
+    websiteUrl: 'https://slfguardian.com',
+    npmUrl: 'https://www.npmjs.com/package/@slfguardian/ai-sdk',
+  },
 ];
